@@ -2,15 +2,18 @@ stages:
   - lint
   - deploy
 
+variables:
+  PREFERRED_DISTRO: "alpine"
+
 .base_ruff:
   stage: lint
   interruptible: true
   image:
-    name: ghcr.io/astral-sh/ruff:alpine
+    name: ghcr.io/astral-sh/ruff:$PREFERRED_DISTRO
   before_script:
     - ruff --version
 
-ruff-check:
+Ruff Check:
   extends: .base_ruff
   script:
     - ruff check --output-format=gitlab --output-file=code-quality-report.json
@@ -18,12 +21,12 @@ ruff-check:
     reports:
       codequality: code-quality-report.json
 
-ruff-format:
+Ruff Format:
   extends: .base_ruff
   script:
     - ruff format --diff
 
-pages:
+Documentation:
   stage: deploy
   image: python:latest
   script:
@@ -34,9 +37,9 @@ pages:
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
-publish:
+Publish on PyPI:
   stage: deploy
-  image: ghcr.io/astral-sh/uv:alpine
+  image: ghcr.io/astral-sh/uv:$PREFERRED_DISTRO
   id_tokens:
     PYPI_ID_TOKEN:
       aud: pypi
