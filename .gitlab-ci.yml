@@ -40,6 +40,10 @@ Documentation:
     publish: site
   rules:
     - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+      changes:
+        - zensical.toml
+        - docs/**/*
+        - CHANGELOG.md
 
 Publish on PyPI:
   stage: deploy
