@@ -12,6 +12,10 @@ variables:
     name: ghcr.io/astral-sh/ruff:$PREFERRED_DISTRO
   before_script:
     - ruff --version
+  rules:
+    changes:
+      - "**/*.py"
+      - pyproject.toml
 
 Ruff Check:
   extends: .base_ruff
@@ -31,11 +35,11 @@ Documentation:
   image: python:latest
   script:
     - pip install zensical
-    - zensical build --clean 
+    - zensical build --clean
   pages:
-    publish: site 
+    publish: site
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
 
 Publish on PyPI:
   stage: deploy
