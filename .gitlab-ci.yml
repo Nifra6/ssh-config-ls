@@ -13,9 +13,9 @@ variables:
   before_script:
     - ruff --version
   rules:
-    changes:
-      - "**/*.py"
-      - pyproject.toml
+    - changes:
+        - "**/*.py"
+        - pyproject.toml
 
 Ruff Check:
   extends: .base_ruff
