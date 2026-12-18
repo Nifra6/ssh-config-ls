@@ -40,6 +40,9 @@ dev = [
 requires = ["uv_build>=0.13.5,<0.14"]
 build-backend = "uv_build"
 
+[tool.coverage.html]
+title = "Coverage report - sshls"
+
 [tool.pytest]
 addopts = ["--import-mode=importlib"]
 pythonpath = ["src"]
