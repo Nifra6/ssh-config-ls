@@ -1,5 +1,7 @@
 # Unit test / coverage reports
 .pytest_cache/
+.coverage
+coverage.xml
 
 # UV
 #   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.

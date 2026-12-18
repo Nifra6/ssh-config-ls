@@ -29,6 +29,7 @@ sshls = "ssh_config_ls.cli:app"
 
 [dependency-groups]
 dev = [
+  "coverage>=7.18.0",
   "pytest>=9.0.3",
   "ruff>=0.15.14",
   "ty>=0.0.40",
