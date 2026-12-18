@@ -10,6 +10,9 @@
 [![PyPI](https://img.shields.io/pypi/v/ssh-config-ls)](https://pypi.org/project/ssh-config-ls/)
 [![prek](https://raw.githubusercontent.com/j178/prek/main/docs/assets/badge.svg)](https://github.com/j178/prek)
 
+[![pipeline status](https://gitlab.com/nifra/ssh-config-ls/badges/main/pipeline.svg)](https://gitlab.com/nifra/ssh-config-ls/-/pipelines/latest)
+[![coverage report](https://gitlab.com/nifra/ssh-config-ls/badges/main/coverage.svg)](https://sshls.nicolasmaignan.fr/coverage/)
+
 [**Get started**](https://sshls.nicolasmaignan.fr/installation/) | [**Docs**](https://sshls.nicolasmaignan.fr/)
 
 </div>

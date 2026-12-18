@@ -37,8 +37,11 @@ Code coverage:
     - uv run coverage run -m pytest
     - uv run coverage report
     - uv run coverage xml
+    - uv run coverage html
   coverage: '/TOTAL.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
+    paths:
+      - htmlcov
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -47,17 +50,17 @@ Code coverage:
 Documentation:
   stage: deploy
   image: python:latest
+  needs:
+    - job: Code coverage
+      artifacts: true
   script:
     - pip install zensical
     - zensical build --clean
+    - cp -r htmlcov site/coverage
   pages:
     publish: site
   rules:
     - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
-      changes:
-        - zensical.toml
-        - docs/**/*
-        - CHANGELOG.md
 
 Publish on PyPI:
   stage: deploy
